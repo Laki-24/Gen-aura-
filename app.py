@@ -60,10 +60,30 @@ section[data-testid="stSidebar"] {
     border-right: 1px solid #CBD5E1 !important;
 }
 section[data-testid="stSidebar"] p,
-section[data-testid="stSidebar"] span,
-section[data-testid="stSidebar"] div,
+section[data-testid="stSidebar"] span:not([data-testid="stIconMaterial"]):not(.material-symbols-rounded),
+section[data-testid="stSidebar"] div:not([role="switch"]),
 section[data-testid="stSidebar"] label {
     color: #0F172A !important;
+}
+
+/* Protect Streamlit Material Symbols Icons from font-family override */
+[data-testid="stIconMaterial"],
+.material-symbols-rounded,
+.material-symbols-outlined,
+[data-testid="stExpanderToggleIcon"],
+[data-testid="stSidebarCollapseButton"] [data-testid="stIconMaterial"],
+[data-testid="stSidebarCollapseButton"] span,
+span[data-testid="stIconMaterial"] {
+    font-family: 'Material Symbols Rounded', 'Material Symbols Outlined' !important;
+    font-weight: normal !important;
+    font-style: normal !important;
+    display: inline-block !important;
+    line-height: 1 !important;
+    text-transform: none !important;
+    letter-spacing: normal !important;
+    word-wrap: normal !important;
+    white-space: nowrap !important;
+    direction: ltr !important;
 }
 
 /* Streamlit Primary Buttons: Pure White Text on Blue */
@@ -87,8 +107,10 @@ button[kind="secondary"], button[data-testid="baseButton-secondary"] {
     border: 1px solid #CBD5E1 !important;
     color: #0F172A !important;
     font-weight: 600 !important;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05) !important;
 }
-button[kind="secondary"] *, button[data-testid="baseButton-secondary"] * {
+button[kind="secondary"] *:not([data-testid="stIconMaterial"]):not(.material-symbols-rounded),
+button[data-testid="baseButton-secondary"] *:not([data-testid="stIconMaterial"]):not(.material-symbols-rounded) {
     color: #0F172A !important;
 }
 button[kind="secondary"]:hover, button[data-testid="baseButton-secondary"]:hover {
@@ -99,18 +121,61 @@ button[kind="secondary"]:hover, button[data-testid="baseButton-secondary"]:hover
 /* Selectbox, Inputs & Dropdown Popovers */
 div[data-baseweb="select"] {
     background-color: #FFFFFF !important;
-    border-color: #CBD5E1 !important;
+    border: 1px solid #CBD5E1 !important;
+    border-radius: 8px !important;
 }
 div[data-baseweb="select"] * {
+    background-color: #FFFFFF !important;
     color: #0F172A !important;
 }
-div[data-baseweb="popover"], ul[role="listbox"] {
+div[data-baseweb="popover"],
+div[data-baseweb="popover"] > div,
+ul[role="listbox"] {
     background-color: #FFFFFF !important;
     border: 1px solid #CBD5E1 !important;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08) !important;
 }
-div[data-baseweb="popover"] *, ul[role="listbox"] * {
+ul[role="listbox"] li[role="option"] {
     background-color: #FFFFFF !important;
     color: #0F172A !important;
+}
+ul[role="listbox"] li[role="option"]:hover,
+ul[role="listbox"] li[role="option"][aria-selected="true"] {
+    background-color: #EFF6FF !important;
+    color: #2563EB !important;
+}
+ul[role="listbox"] li[role="option"] * {
+    color: #0F172A !important;
+}
+ul[role="listbox"] li[role="option"]:hover *,
+ul[role="listbox"] li[role="option"][aria-selected="true"] * {
+    color: #2563EB !important;
+}
+
+/* st.toggle with visible #CBD5E1 border and track */
+div[data-testid="stToggle"] {
+    padding: 4px 0 !important;
+}
+div[data-testid="stToggle"] label p,
+div[data-testid="stToggle"] label span {
+    color: #0F172A !important;
+    font-weight: 600 !important;
+}
+div[data-testid="stToggle"] div[role="switch"],
+div[data-testid="stCheckbox"] div[role="switch"] {
+    border: 1.5px solid #CBD5E1 !important;
+    border-radius: 9999px !important;
+    transition: all 0.2s ease !important;
+}
+div[data-testid="stToggle"] div[role="switch"][aria-checked="false"],
+div[data-testid="stCheckbox"] div[role="switch"][aria-checked="false"] {
+    background-color: #E2E8F0 !important;
+    border-color: #CBD5E1 !important;
+}
+div[data-testid="stToggle"] div[role="switch"][aria-checked="true"],
+div[data-testid="stCheckbox"] div[role="switch"][aria-checked="true"] {
+    background-color: #2563EB !important;
+    border-color: #1D4ED8 !important;
 }
 
 /* Streamlit Expanders */
@@ -124,7 +189,7 @@ div[data-testid="stExpander"] summary {
     color: #0F172A !important;
     font-weight: 600 !important;
 }
-div[data-testid="stExpander"] summary * {
+div[data-testid="stExpander"] summary *:not([data-testid="stIconMaterial"]):not(.material-symbols-rounded) {
     color: #0F172A !important;
 }
 
